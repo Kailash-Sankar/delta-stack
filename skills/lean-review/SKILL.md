@@ -8,11 +8,12 @@ disable-model-invocation: true
 
 Read-only: don't edit files, commit, push, or post comments.
 
-Resolve the target: a PR number or URL through `gh`, a branch against its merge-base with the default branch. Read the repo's stated principles first (CLAUDE.md, AGENTS.md, coding standards, contributing guides) and look at how nearby code already does the same thing.
+Resolve the target: a PR number or URL through `gh`, a branch against its merge-base with the default branch. Read the repo's stated principles, nearest the changed files first (nested AGENTS.md or README files and the design docs they link to), and look at how nearby code already does the same thing.
 
 Look for:
 - Slop: comments that narrate the code, dead or duplicated code, checks for states that can't happen, vague names, docs or PR text padded with filler.
 - Over-engineering: abstractions with one caller, options nobody sets, extra layers, generality the task didn't need, new helpers where an existing one fits.
+- Fit for its kind: what matters for that type of file, such as token cost in prompt and skill files.
 - Principle drift: the change breaks a stated rule or an established pattern. Cite the rule or the pattern's location.
 
 Mention a real bug if you see one, but don't hunt for them.
